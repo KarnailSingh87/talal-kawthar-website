@@ -44,22 +44,6 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/35 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/40" />
 
-        {/* Right-edge PCL-style geometric yellow & green accent */}
-        <div
-          className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 lg:block ${
-            lang === 'ar' ? 'left-0 -scale-x-100' : 'right-0'
-          }`}
-        >
-          <svg width="160" height="320" viewBox="0 0 160 320" fill="none" aria-hidden="true">
-            <polygon
-              points="40,0 160,110 160,210 110,210 0,100 0,0"
-              fill="#eab308"
-              fillOpacity="0.88"
-            />
-            <polygon points="160,150 160,320 40,320 110,210" fill="#047857" fillOpacity="0.92" />
-          </svg>
-        </div>
-
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <div className="flex items-center gap-4">
