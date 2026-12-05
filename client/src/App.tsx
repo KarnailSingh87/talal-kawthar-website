@@ -1,135 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ContactForm } from './components/ContactForm';
-
-const HERO_SLIDES = [
-  {
-    eyebrow: 'OMAN OIL & GAS',
-    title: 'Pipeline & Mechanical\nConstruction\nExcellence',
-    cta: 'EXPLORE OUR WORK',
-    href: '#projects',
-    tab: 'Mechanical & Pipeline',
-    img: '/images/wa-2.webp',
-  },
-  {
-    eyebrow: 'INFRASTRUCTURE',
-    title: 'Civil Works &\nField Engineering\nAcross Oman',
-    cta: 'VIEW SERVICES',
-    href: '#services',
-    tab: 'Civil & Infrastructure',
-    img: '/images/wa-3.webp',
-  },
-  {
-    eyebrow: 'TURNKEY DELIVERY',
-    title: 'Building &\nPDO-Specified\nFleet Operations',
-    cta: 'PARTNER WITH US',
-    href: '#contact',
-    tab: 'Building & Fleet',
-    img: '/images/wa-4.webp',
-  },
-];
-
-const STATS = [
-  { value: '4+', label: 'Core Engineering Divisions' },
-  { value: 'PDO', label: 'Specified Fleet & Machinery' },
-  { value: 'Oman', label: 'Oil, Gas & Infrastructure Reach' },
-];
-
-const SERVICES = [
-  {
-    title: 'Mechanical & Pipeline Works',
-    items: [
-      'Flow line welding & spool fabrication',
-      'HDPE pipeline fusion, pulling & installation',
-      'Hook-up fabrication, box-up & commissioning',
-      'Pipeline pigging & hydrotesting',
-    ],
-  },
-  {
-    title: 'Civil & Infrastructure Works',
-    items: [
-      'Manual & mechanical excavation, earthwork & FOC trenching',
-      'Transformer, VFD, RTO & earthing pit foundations',
-      'HV/LV electrical & instrument cable laying',
-      'Graded road construction, resheeting & ramp crossings',
-    ],
-  },
-  {
-    title: 'Building Construction',
-    items: [
-      'PCC, RCC, steel, shuttering, column, beam & slab works',
-      'Holding & irrigation tanks, boundary walls',
-      'Interlock, tiles & marble installation',
-      'MEP, HVAC, plumbing, electrical & maintenance',
-    ],
-  },
-];
-
-const PROJECTS = [
-  {
-    title: 'Hook-Up, Box-Up & Civil/Mechanical Works',
-    client: 'Al Barka Company — Bahja & Rima Site',
-    img: '/images/project-p6.webp',
-  },
-  {
-    title: 'Flow Line Welding',
-    client: 'AHPS Company — Yibal Site',
-    img: '/images/project-p7.webp',
-  },
-  {
-    title: 'Gas Line Pipeline Welding',
-    client: 'Galfar Company — Qarn Al Alam',
-    img: '/images/project-p8.webp',
-  },
-  {
-    title: 'Air Pigging Operations',
-    client: 'AHPS Company — Lekhwair Site',
-    img: '/images/project-p9.webp',
-  },
-  {
-    title: 'HDPE Fusion & Pulling Installation',
-    client: 'AHPS Company — Lekhwair Site',
-    img: '/images/project-p10.webp',
-  },
-  {
-    title: 'Water Pipeline Networks & FOC Trenching',
-    client: 'Industrial & Infrastructure Sites, Oman',
-    img: '/images/project-p20.webp',
-  },
-];
-
-const MACHINERY = [
-  'Tipper',
-  'Tankers',
-  'Trailers',
-  'Pickup & Canter',
-  'JCB Backhoe',
-  'Shovel & Grader',
-  'Excavator',
-  'Boom Loader & HIAB',
-];
+import { translations, type Lang } from './i18n';
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>('en');
   const [heroIdx, setHeroIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
+
+  const t = translations[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
 
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+      setHeroIdx((prev) => (prev + 1) % t.heroSlides.length);
     }, 6000);
     return () => clearInterval(id);
-  }, [playing]);
+  }, [playing, t.heroSlides.length]);
 
-  const activeSlide = HERO_SLIDES[heroIdx];
+  const activeSlide = t.heroSlides[heroIdx];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <Navbar />
+    <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-white text-slate-900">
+      <Navbar lang={lang} onChangeLang={setLang} />
 
       {/* Full-bleed Editorial Hero matching pcl.com/ca/en */}
       <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-slate-950 pt-24 text-white">
-        {HERO_SLIDES.map((slide, idx) => (
+        {t.heroSlides.map((slide, idx) => (
           <img
             key={slide.img}
             src={slide.img}
@@ -143,9 +45,17 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/40" />
 
         {/* Right-edge PCL-style geometric yellow & green accent */}
-        <div className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 lg:block">
+        <div
+          className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 lg:block ${
+            lang === 'ar' ? 'left-0 -scale-x-100' : 'right-0'
+          }`}
+        >
           <svg width="160" height="320" viewBox="0 0 160 320" fill="none" aria-hidden="true">
-            <polygon points="40,0 160,110 160,210 110,210 0,100 0,0" fill="#eab308" fillOpacity="0.88" />
+            <polygon
+              points="40,0 160,110 160,210 110,210 0,100 0,0"
+              fill="#eab308"
+              fillOpacity="0.88"
+            />
             <polygon points="160,150 160,320 40,320 110,210" fill="#047857" fillOpacity="0.92" />
           </svg>
         </div>
@@ -158,7 +68,7 @@ export default function App() {
                 {activeSlide.eyebrow}
               </p>
             </div>
-            <h1 className="mt-5 whitespace-pre-line text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 whitespace-pre-line text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-6xl lg:text-7xl">
               {activeSlide.title}
             </h1>
             <a
@@ -166,7 +76,7 @@ export default function App() {
               className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:text-amber-400"
             >
               <span>{activeSlide.cta}</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
             </a>
           </div>
         </div>
@@ -174,7 +84,7 @@ export default function App() {
         {/* Bottom-left slide tabs + bottom-right circular Pause/Play (PCL style) */}
         <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-4 pb-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-6 sm:gap-10">
-            {HERO_SLIDES.map((slide, idx) => (
+            {t.heroSlides.map((slide, idx) => (
               <button
                 key={slide.tab}
                 type="button"
@@ -204,7 +114,7 @@ export default function App() {
       {/* Stats Bar */}
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto grid max-w-7xl divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
-          {STATS.map((s) => (
+          {t.stats.map((s) => (
             <div key={s.label} className="py-8 text-center">
               <div className="text-3xl font-extrabold text-emerald-800">{s.value}</div>
               <div className="mt-1 text-sm font-medium text-slate-600">{s.label}</div>
@@ -218,14 +128,14 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
-              What We Do
+              {t.servicesSection.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Comprehensive Contracting Solutions
+              {t.servicesSection.heading}
             </h2>
           </div>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {SERVICES.map((s) => (
+            {t.servicesSection.cards.map((s) => (
               <div
                 key={s.title}
                 className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm transition hover:border-emerald-800/40 hover:shadow-md"
@@ -250,14 +160,14 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
-              Featured Projects
+              {t.projectsSection.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Proven Execution Across Oman
+              {t.projectsSection.heading}
             </h2>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((p) => (
+            {t.projectsSection.items.map((p) => (
               <article
                 key={p.title}
                 className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
@@ -286,13 +196,13 @@ export default function App() {
       <section id="machinery" className="border-t border-slate-200 bg-slate-900 py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            Logistics &amp; Equipment
+            {t.machinerySection.eyebrow}
           </p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-            PDO-Specified Vehicles &amp; Heavy Machinery Rental
+            {t.machinerySection.heading}
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {MACHINERY.map((item) => (
+            {t.machinerySection.items.map((item) => (
               <div
                 key={item}
                 className="rounded border border-slate-700 bg-slate-800/60 px-4 py-5 text-center text-sm font-semibold text-slate-100"
@@ -309,40 +219,41 @@ export default function App() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Get in Touch
+              {t.contactSection.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-              Let&apos;s Build Together
+              {t.contactSection.heading}
             </h2>
             <p className="mt-4 text-sm text-slate-300 sm:text-base">
-              Reach out to our team for Civil, Mechanical, Pipeline, or Heavy Machinery
-              requirements.
+              {t.contactSection.subtitle}
             </p>
             <dl className="mt-8 space-y-4 text-sm text-slate-300">
               <div>
-                <dt className="font-semibold text-white">CEO</dt>
-                <dd>Mr. Mohammad</dd>
+                <dt className="font-semibold text-white">{t.contactSection.ceoLabel}</dt>
+                <dd>{t.contactSection.ceoValue}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-white">Address</dt>
-                <dd>Excellence Offices Ghala, Floor No. 03, Office No. 301, 3rd Floor</dd>
+                <dt className="font-semibold text-white">{t.contactSection.addressLabel}</dt>
+                <dd>{t.contactSection.addressValue}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-white">Phone</dt>
-                <dd>+968 9506 6063</dd>
+                <dt className="font-semibold text-white">{t.contactSection.phoneLabel}</dt>
+                <dd dir="ltr" className="inline-block">
+                  +968 9506 6063
+                </dd>
               </div>
               <div>
-                <dt className="font-semibold text-white">Email</dt>
+                <dt className="font-semibold text-white">{t.contactSection.emailLabel}</dt>
                 <dd>sohartech4@gmail.com</dd>
               </div>
             </dl>
           </div>
-          <ContactForm />
+          <ContactForm lang={lang} />
         </div>
       </section>
 
       <footer className="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} Talal Kawthar Trading &amp; Business. All rights reserved.
+        &copy; {new Date().getFullYear()} {t.footer}
       </footer>
     </div>
   );

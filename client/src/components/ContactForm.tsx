@@ -1,21 +1,20 @@
 import { useState, type FormEvent } from 'react';
+import { SERVICE_ENUM_VALUES, translations, type Lang } from '../i18n';
 
-const SERVICE_OPTIONS = [
-  'Mechanical & Pipeline Works',
-  'Civil & Infrastructure Works',
-  'Building Construction',
-  'Logistics & Heavy Machinery Rental',
-  'General Inquiry',
-] as const;
+interface ContactFormProps {
+  lang: Lang;
+}
 
-export function ContactForm() {
+export function ContactForm({ lang }: ContactFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [serviceInterest, setServiceInterest] = useState<string>(SERVICE_OPTIONS[0]);
+  const [serviceInterest, setServiceInterest] = useState<string>(SERVICE_ENUM_VALUES[0]);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+
+  const t = translations[lang].form;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -33,19 +32,19 @@ export function ContactForm() {
 
       if (!res.ok) {
         setStatus('error');
-        setFeedback(data.error || 'Unable to submit inquiry.');
+        setFeedback(data.error || t.errorFallback);
         return;
       }
 
       setStatus('success');
-      setFeedback(data.message || 'Inquiry received successfully.');
+      setFeedback(lang === 'ar' ? t.successFallback : data.message || t.successFallback);
       setName('');
       setEmail('');
       setPhone('');
       setMessage('');
     } catch {
       setStatus('error');
-      setFeedback('Network error. Please try again later.');
+      setFeedback(t.networkError);
     }
   }
 
@@ -57,7 +56,7 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-300">
-            Full Name
+            {t.name}
           </label>
           <input
             id="name"
@@ -68,12 +67,12 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
-            placeholder="Your name"
+            placeholder={t.namePlaceholder}
           />
         </div>
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-slate-300">
-            Phone Number
+            {t.phone}
           </label>
           <input
             id="phone"
@@ -92,7 +91,7 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-300">
-            Email Address
+            {t.email}
           </label>
           <input
             id="email"
@@ -102,12 +101,12 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
-            placeholder="you@company.com"
+            placeholder={t.emailPlaceholder}
           />
         </div>
         <div>
           <label htmlFor="service" className="block text-sm font-medium text-slate-300">
-            Service Interest
+            {t.service}
           </label>
           <select
             id="service"
@@ -115,9 +114,9 @@ export function ContactForm() {
             onChange={(e) => setServiceInterest(e.target.value)}
             className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
           >
-            {SERVICE_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
+            {SERVICE_ENUM_VALUES.map((val, idx) => (
+              <option key={val} value={val}>
+                {t.serviceLabels[idx]}
               </option>
             ))}
           </select>
@@ -126,7 +125,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-slate-300">
-          Message
+          {t.message}
         </label>
         <textarea
           id="message"
@@ -137,7 +136,7 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
-          placeholder="Tell us about your training or engineering requirements..."
+          placeholder={t.messagePlaceholder}
         />
       </div>
 
@@ -146,8 +145,8 @@ export function ContactForm() {
           role="status"
           className={`rounded-lg px-3 py-2 text-sm ${
             status === 'success'
-              ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-800'
-              : 'bg-rose-950/70 text-rose-300 border border-rose-800'
+              ? 'border border-emerald-800 bg-emerald-950/70 text-emerald-300'
+              : 'border border-rose-800 bg-rose-950/70 text-rose-300'
           }`}
         >
           {feedback}
@@ -159,7 +158,7 @@ export function ContactForm() {
         disabled={status === 'submitting'}
         className="w-full rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
       >
-        {status === 'submitting' ? 'Sending...' : 'Send Inquiry'}
+        {status === 'submitting' ? t.submitting : t.submit}
       </button>
     </form>
   );

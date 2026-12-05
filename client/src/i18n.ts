@@ -1,0 +1,330 @@
+export type Lang = 'en' | 'ar';
+
+export const SERVICE_ENUM_VALUES = [
+  'Mechanical & Pipeline Works',
+  'Civil & Infrastructure Works',
+  'Building Construction',
+  'Logistics & Heavy Machinery Rental',
+  'General Inquiry',
+] as const;
+
+export const translations = {
+  en: {
+    nav: {
+      services: 'Services',
+      projects: 'Projects',
+      machinery: 'Machinery',
+      contact: 'Contact',
+      contactUs: 'Contact Us',
+      langLabel: 'Oman (EN)',
+    },
+    heroSlides: [
+      {
+        eyebrow: 'OMAN OIL & GAS',
+        title: 'Pipeline & Mechanical\nConstruction\nExcellence',
+        cta: 'EXPLORE OUR WORK',
+        href: '#projects',
+        tab: 'Mechanical & Pipeline',
+        img: '/images/wa-2.webp',
+      },
+      {
+        eyebrow: 'INFRASTRUCTURE',
+        title: 'Civil Works &\nField Engineering\nAcross Oman',
+        cta: 'VIEW SERVICES',
+        href: '#services',
+        tab: 'Civil & Infrastructure',
+        img: '/images/wa-3.webp',
+      },
+      {
+        eyebrow: 'TURNKEY DELIVERY',
+        title: 'Building &\nPDO-Specified\nFleet Operations',
+        cta: 'PARTNER WITH US',
+        href: '#contact',
+        tab: 'Building & Fleet',
+        img: '/images/wa-4.webp',
+      },
+    ],
+    stats: [
+      { value: '4+', label: 'Core Engineering Divisions' },
+      { value: 'PDO', label: 'Specified Fleet & Machinery' },
+      { value: 'Oman', label: 'Oil, Gas & Infrastructure Reach' },
+    ],
+    servicesSection: {
+      eyebrow: 'What We Do',
+      heading: 'Comprehensive Contracting Solutions',
+      cards: [
+        {
+          title: 'Mechanical & Pipeline Works',
+          items: [
+            'Flow line welding & spool fabrication',
+            'HDPE pipeline fusion, pulling & installation',
+            'Hook-up fabrication, box-up & commissioning',
+            'Pipeline pigging & hydrotesting',
+          ],
+        },
+        {
+          title: 'Civil & Infrastructure Works',
+          items: [
+            'Manual & mechanical excavation, earthwork & FOC trenching',
+            'Transformer, VFD, RTO & earthing pit foundations',
+            'HV/LV electrical & instrument cable laying',
+            'Graded road construction, resheeting & ramp crossings',
+          ],
+        },
+        {
+          title: 'Building Construction',
+          items: [
+            'PCC, RCC, steel, shuttering, column, beam & slab works',
+            'Holding & irrigation tanks, boundary walls',
+            'Interlock, tiles & marble installation',
+            'MEP, HVAC, plumbing, electrical & maintenance',
+          ],
+        },
+      ],
+    },
+    projectsSection: {
+      eyebrow: 'Featured Projects',
+      heading: 'Proven Execution Across Oman',
+      items: [
+        {
+          title: 'Hook-Up, Box-Up & Civil/Mechanical Works',
+          client: 'Al Barka Company — Bahja & Rima Site',
+          img: '/images/project-p6.webp',
+        },
+        {
+          title: 'Flow Line Welding',
+          client: 'AHPS Company — Yibal Site',
+          img: '/images/project-p7.webp',
+        },
+        {
+          title: 'Gas Line Pipeline Welding',
+          client: 'Galfar Company — Qarn Al Alam',
+          img: '/images/project-p8.webp',
+        },
+        {
+          title: 'Air Pigging Operations',
+          client: 'AHPS Company — Lekhwair Site',
+          img: '/images/project-p9.webp',
+        },
+        {
+          title: 'HDPE Fusion & Pulling Installation',
+          client: 'AHPS Company — Lekhwair Site',
+          img: '/images/project-p10.webp',
+        },
+        {
+          title: 'Water Pipeline Networks & FOC Trenching',
+          client: 'Industrial & Infrastructure Sites, Oman',
+          img: '/images/project-p20.webp',
+        },
+      ],
+    },
+    machinerySection: {
+      eyebrow: 'Logistics & Equipment',
+      heading: 'PDO-Specified Vehicles & Heavy Machinery Rental',
+      items: [
+        'Tipper',
+        'Tankers',
+        'Trailers',
+        'Pickup & Canter',
+        'JCB Backhoe',
+        'Shovel & Grader',
+        'Excavator',
+        'Boom Loader & HIAB',
+      ],
+    },
+    contactSection: {
+      eyebrow: 'Get in Touch',
+      heading: "Let's Build Together",
+      subtitle:
+        'Reach out to our team for Civil, Mechanical, Pipeline, or Heavy Machinery requirements.',
+      ceoLabel: 'CEO',
+      ceoValue: 'Mr. Mohammad',
+      addressLabel: 'Address',
+      addressValue: 'Excellence Offices Ghala, Floor No. 03, Office No. 301, 3rd Floor',
+      phoneLabel: 'Phone',
+      emailLabel: 'Email',
+    },
+    form: {
+      name: 'Full Name',
+      namePlaceholder: 'Your name',
+      phone: 'Phone Number',
+      email: 'Email Address',
+      emailPlaceholder: 'you@company.com',
+      service: 'Service Interest',
+      serviceLabels: [
+        'Mechanical & Pipeline Works',
+        'Civil & Infrastructure Works',
+        'Building Construction',
+        'Logistics & Heavy Machinery Rental',
+        'General Inquiry',
+      ],
+      message: 'Message',
+      messagePlaceholder: 'Tell us about your project or machinery requirements...',
+      submit: 'Send Inquiry',
+      submitting: 'Sending...',
+      successFallback: 'Inquiry received successfully.',
+      errorFallback: 'Unable to submit inquiry.',
+      networkError: 'Network error. Please try again later.',
+    },
+    footer: 'Talal Kawthar Trading & Business. All rights reserved.',
+  },
+  ar: {
+    nav: {
+      services: 'الخدمات',
+      projects: 'المشاريع',
+      machinery: 'المعدات والآليات',
+      contact: 'تواصل معنا',
+      contactUs: 'اتصل بنا',
+      langLabel: 'عُمان (AR)',
+    },
+    heroSlides: [
+      {
+        eyebrow: 'النفط والغاز في عُمان',
+        title: 'التميز في أعمال\nالأنابيب والميكانيكا\nوالإنشاءات',
+        cta: 'استكشف أعمالنا',
+        href: '#projects',
+        tab: 'الأعمال الميكانيكية والأنابيب',
+        img: '/images/wa-2.webp',
+      },
+      {
+        eyebrow: 'البنية التحتية',
+        title: 'الأعمال المدنية\nوالهندسة الميدانية\nفي جميع أنحاء عُمان',
+        cta: 'عرض الخدمات',
+        href: '#services',
+        tab: 'الأعمال المدنية والبنية التحتية',
+        img: '/images/wa-3.webp',
+      },
+      {
+        eyebrow: 'تنفيذ متكامل',
+        title: 'تشييد المباني\nوأسطول المعدات\nالمعتمد من PDO',
+        cta: 'تعاون معنا',
+        href: '#contact',
+        tab: 'المباني والمعدات الثقيلة',
+        img: '/images/wa-4.webp',
+      },
+    ],
+    stats: [
+      { value: '+4', label: 'أقسام هندسية متخصصة' },
+      { value: 'PDO', label: 'أسطول ومعدات مطابقة للمواصفات' },
+      { value: 'عُمان', label: 'انتشار في قطاع النفط والغاز والبنية التحتية' },
+    ],
+    servicesSection: {
+      eyebrow: 'ماذا نقدم',
+      heading: 'حلول مقاولات شاملة',
+      cards: [
+        {
+          title: 'الأعمال الميكانيكية وخطوط الأنابيب',
+          items: [
+            'لحام خطوط التدفق وتصنيع الوصلات',
+            'لحام وسحب وتركيب أنابيب HDPE',
+            'تجهيز وربط المحطات والتشغيل التجريبي',
+            'تنظيف الأنابيب (Pigging) والاختبار الهيدروستاتيكي',
+          ],
+        },
+        {
+          title: 'الأعمال المدنية والبنية التحتية',
+          items: [
+            'الحفر اليدوي والميكانيكي وأعمال التربة وخنادق الألياف البصرية',
+            'قواعد المحولات وVFD وRTO وآبار التأريض',
+            'تمديد كابلات الجهد العالي والمنخفض وأجهزة القياس',
+            'إنشاء الطرق الممهدة وإعادة التسوية ومعابر المنحدرات',
+          ],
+        },
+        {
+          title: 'تشييد المباني',
+          items: [
+            'أعمال الخرسانة العادية والمسلحة والحديد والشدات والأعمدة والأسقف',
+            'بناء خزانات المياه والري والأسوار',
+            'تركيب الإنترلوك والبلاط والرخام',
+            'أعمال الكهروميكانيك والتكييف والسباكة والكهرباء والصيانة',
+          ],
+        },
+      ],
+    },
+    projectsSection: {
+      eyebrow: 'مشاريع مميزة',
+      heading: 'تنفيذ ميداني موثوق في عُمان',
+      items: [
+        {
+          title: 'أعمال الربط والتجهيز المدنية والميكانيكية',
+          client: 'شركة البركة — موقع بهجة وريما',
+          img: '/images/project-p6.webp',
+        },
+        {
+          title: 'لحام خطوط التدفق',
+          client: 'شركة AHPS — موقع جبال',
+          img: '/images/project-p7.webp',
+        },
+        {
+          title: 'لحام خطوط أنابيب الغاز',
+          client: 'شركة جلفار — قرن العلم',
+          img: '/images/project-p8.webp',
+        },
+        {
+          title: 'عمليات تنظيف الأنابيب بالهواء',
+          client: 'شركة AHPS — موقع الخوير',
+          img: '/images/project-p9.webp',
+        },
+        {
+          title: 'لحام وسحب أنابيب HDPE',
+          client: 'شركة AHPS — موقع الخوير',
+          img: '/images/project-p10.webp',
+        },
+        {
+          title: 'شبكات أنابيب المياه وخنادق الألياف البصرية',
+          client: 'مواقع صناعية وبنية تحتية، عُمان',
+          img: '/images/project-p20.webp',
+        },
+      ],
+    },
+    machinerySection: {
+      eyebrow: 'اللوجستيات والمعدات',
+      heading: 'تأجير المركبات والمعدات الثقيلة المعتمدة من PDO',
+      items: [
+        'شاحنات قلاب (Tipper)',
+        'صهاريج (Tankers)',
+        'مقطورات (Trailers)',
+        'بيك أب وكانتر',
+        'حفارة JCB',
+        'شيول وجريدر',
+        'حفارة (Excavator)',
+        'رافعة بوم و HIAB',
+      ],
+    },
+    contactSection: {
+      eyebrow: 'تواصل معنا',
+      heading: 'لنبني معاً',
+      subtitle:
+        'تواصل مع فريقنا لمتطلبات الأعمال المدنية والميكانيكية وخطوط الأنابيب والمعدات الثقيلة.',
+      ceoLabel: 'المدير التنفيذي',
+      ceoValue: 'الأستاذ محمد',
+      addressLabel: 'العنوان',
+      addressValue: 'مكاتب إكسلنس غلا، الطابق 03، مكتب رقم 301',
+      phoneLabel: 'الهاتف',
+      emailLabel: 'البريد الإلكتروني',
+    },
+    form: {
+      name: 'الاسم الكامل',
+      namePlaceholder: 'اكتب اسمك',
+      phone: 'رقم الهاتف',
+      email: 'البريد الإلكتروني',
+      emailPlaceholder: 'you@company.com',
+      service: 'الخدمة المطلوبة',
+      serviceLabels: [
+        'الأعمال الميكانيكية وخطوط الأنابيب',
+        'الأعمال المدنية والبنية التحتية',
+        'تشييد المباني',
+        'اللوجستيات وتأجير المعدات الثقيلة',
+        'استفسار عام',
+      ],
+      message: 'الرسالة',
+      messagePlaceholder: 'أخبرنا عن متطلبات مشروعك أو المعدات المطلوبة...',
+      submit: 'إرسال الطلب',
+      submitting: 'جاري الإرسال...',
+      successFallback: 'تم استلام طلبك بنجاح.',
+      errorFallback: 'تعذر إرسال الطلب.',
+      networkError: 'خطأ في الشبكة. يرجى المحاولة لاحقاً.',
+    },
+    footer: 'طلال كوثر للتجارة والأعمال. جميع الحقوق محفوظة.',
+  },
+} as const;

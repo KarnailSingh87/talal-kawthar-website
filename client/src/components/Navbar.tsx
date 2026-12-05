@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react';
+import { translations, type Lang } from '../i18n';
 
-const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Machinery', href: '#machinery' },
-  { label: 'Contact', href: '#contact' },
-];
+interface NavbarProps {
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
+}
 
-export function Navbar() {
+export function Navbar({ lang, onChangeLang }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const t = translations[lang].nav;
+
+  const navLinks = [
+    { label: t.services, href: '#services' },
+    { label: t.projects, href: '#projects' },
+    { label: t.machinery, href: '#machinery' },
+    { label: t.contact, href: '#contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -37,7 +44,7 @@ export function Navbar() {
           </a>
 
           <nav className="hidden gap-7 md:flex">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -53,14 +60,28 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-6 md:flex">
-          <span
-            className={`text-[13px] font-semibold ${
-              scrolled ? 'text-slate-600' : 'text-white/90'
+        <div className="hidden items-center gap-5 md:flex">
+          <label className="sr-only" htmlFor="lang-select">
+            Language
+          </label>
+          <select
+            id="lang-select"
+            value={lang}
+            onChange={(e) => onChangeLang(e.target.value as Lang)}
+            className={`cursor-pointer rounded border px-2.5 py-1.5 text-[13px] font-semibold transition focus:outline-none ${
+              scrolled
+                ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
+                : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
             }`}
           >
-            Oman (EN)
-          </span>
+            <option value="en" className="text-slate-900">
+              Oman (EN)
+            </option>
+            <option value="ar" className="text-slate-900">
+              عُمان (AR)
+            </option>
+          </select>
+
           <a
             href="#contact"
             className={`rounded px-4 py-2 text-[13px] font-semibold transition ${
@@ -69,7 +90,7 @@ export function Navbar() {
                 : 'border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
             }`}
           >
-            Contact Us
+            {t.contactUs}
           </a>
         </div>
 
@@ -91,7 +112,7 @@ export function Navbar() {
       {open && (
         <nav className="border-t border-slate-200 bg-white px-4 py-4 text-slate-900 shadow-lg md:hidden">
           <div className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -101,6 +122,32 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <div className="flex items-center gap-2 border-t border-slate-200 pt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeLang('en');
+                  setOpen(false);
+                }}
+                className={`flex-1 rounded px-3 py-2 text-xs font-bold ${
+                  lang === 'en' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-700'
+                }`}
+              >
+                Oman (EN)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeLang('ar');
+                  setOpen(false);
+                }}
+                className={`flex-1 rounded px-3 py-2 text-xs font-bold ${
+                  lang === 'ar' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-700'
+                }`}
+              >
+                عُمان (AR)
+              </button>
+            </div>
           </div>
         </nav>
       )}
