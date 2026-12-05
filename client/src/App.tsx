@@ -216,42 +216,16 @@ export default function App() {
       {/* Fleet & Heavy Machinery */}
       <section id="machinery" className="border-t border-slate-800 bg-slate-900 py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-                {t.machinerySection.eyebrow}
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {t.machinerySection.heading}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                {t.machinerySection.subtitle}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1 text-xs font-semibold text-emerald-300">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  {t.machinerySection.badge}
-                </span>
-                <a
-                  href="#contact"
-                  className="text-xs font-bold uppercase tracking-wider text-amber-400 transition hover:text-amber-300"
-                >
-                  {t.machinerySection.cta} {lang === 'ar' ? '←' : '→'}
-                </a>
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-slate-700/80 shadow-2xl lg:col-span-6">
-              <img
-                src="/images/machinery-6.webp"
-                alt={t.machinerySection.heading}
-                loading="lazy"
-                className="h-64 w-full object-cover sm:h-80"
-              />
-            </div>
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              {t.machinerySection.eyebrow}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {t.machinerySection.heading}
+            </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {t.machinerySection.items.map((item, idx) => (
               <a
                 key={item}
