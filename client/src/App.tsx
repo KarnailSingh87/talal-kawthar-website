@@ -243,7 +243,7 @@ export default function App() {
 
             <div className="overflow-hidden rounded-xl border border-slate-700/80 shadow-2xl lg:col-span-6">
               <img
-                src="/images/wa-7.webp"
+                src="/images/machinery-6.webp"
                 alt={t.machinerySection.heading}
                 loading="lazy"
                 className="h-64 w-full object-cover sm:h-80"
