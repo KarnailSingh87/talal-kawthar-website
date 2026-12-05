@@ -251,23 +251,28 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {t.machinerySection.items.map((item, idx) => (
               <a
                 key={item}
                 href="#contact"
-                className="group flex flex-col justify-between rounded-lg border border-slate-700/80 bg-slate-800/50 p-5 transition hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-slate-800"
+                className="group overflow-hidden rounded-lg border border-slate-700/80 bg-slate-800/60 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-slate-800"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-amber-400">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-[11px] font-medium text-slate-400 transition group-hover:text-emerald-300">
-                    {t.machinerySection.categories[idx]}
-                  </span>
+                <div className="overflow-hidden">
+                  <img
+                    src={`/images/machinery-${idx + 1}.webp`}
+                    alt={item}
+                    loading="lazy"
+                    className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
                 </div>
-                <div className="mt-4 text-base font-bold text-white transition group-hover:text-amber-300">
-                  {item}
+                <div className="p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                    {String(idx + 1).padStart(2, '0')} &bull; {t.machinerySection.categories[idx]}
+                  </p>
+                  <h3 className="mt-1 text-base font-bold text-white transition group-hover:text-amber-300">
+                    {item}
+                  </h3>
                 </div>
               </a>
             ))}
