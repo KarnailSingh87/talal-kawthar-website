@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ContactForm } from './components/ContactForm';
 import { AboutPage } from './components/AboutPage';
-import { StatsBar } from './components/StatsBar';
 import { translations, type Lang } from './i18n';
 
 export default function App() {
@@ -134,7 +133,16 @@ export default function App() {
       </section>
 
       {/* Stats Bar */}
-      <StatsBar lang={lang} />
+      <section className="border-b border-slate-200 bg-slate-50">
+        <div className="mx-auto grid max-w-7xl divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+          {t.stats.map((s) => (
+            <div key={s.label} className="py-8 text-center">
+              <div className="text-3xl font-extrabold text-emerald-800">{s.value}</div>
+              <div className="mt-1 text-sm font-medium text-slate-600">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Services */}
       <section id="services" className="py-16 sm:py-24">
