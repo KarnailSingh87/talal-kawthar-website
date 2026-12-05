@@ -65,17 +65,26 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <img
-              src="/images/wa-6.webp"
-              alt="Field operations"
-              className="h-56 w-full rounded-lg border border-slate-200 object-cover shadow-md sm:h-64"
-            />
-            <img
-              src="/images/wa-7.webp"
-              alt="Heavy machinery and civil works"
-              className="h-56 w-full rounded-lg border border-slate-200 object-cover shadow-md sm:h-64"
-            />
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
+              {t.aboutSection.ceoSectionTitle}
+            </p>
+            <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+              <img
+                src="/images/ceo.png"
+                alt={t.aboutSection.ceoName}
+                className="h-40 w-40 shrink-0 rounded-xl border border-slate-200 bg-white object-cover object-top shadow"
+              />
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-900">
+                  {t.aboutSection.ceoName}
+                </h2>
+                <p className="text-sm font-semibold text-emerald-800">{t.aboutSection.ceoRole}</p>
+                <blockquote className="mt-4 text-sm italic leading-relaxed text-slate-600">
+                  &ldquo;{t.aboutSection.ceoMessage}&rdquo;
+                </blockquote>
+              </div>
+            </div>
           </div>
         </div>
       </section>

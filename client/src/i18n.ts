@@ -62,6 +62,11 @@ export const translations = {
         'Experienced civil, mechanical & pipeline welding crews',
         'Dedicated fleet of heavy machinery & transport vehicles',
       ],
+      ceoSectionTitle: 'Leadership',
+      ceoName: 'Mr. Mohammad',
+      ceoRole: 'Chief Executive Officer',
+      ceoMessage:
+        'Our commitment is simple: deliver every civil, mechanical, and pipeline project across Oman with uncompromising safety, engineering precision, and on-time execution.',
     },
     servicesSection: {
       eyebrow: 'What We Do',
@@ -235,6 +240,11 @@ export const translations = {
         'فرق عمل متخصصة في اللحام والميكانيكا والأعمال المدنية',
         'أسطول متكامل من المعدات الثقيلة ومركبات النقل',
       ],
+      ceoSectionTitle: 'القيادة التنفيذية',
+      ceoName: 'الأستاذ محمد',
+      ceoRole: 'المدير التنفيذي',
+      ceoMessage:
+        'التزامنا واضح: تنفيذ كل مشروع مدني وميكانيكي وخطوط أنابيب في سلطنة عُمان بأعلى معايير السلامة والدقة الهندسية والالتزام بالمواعيد.',
     },
     servicesSection: {
       eyebrow: 'ماذا نقدم',
