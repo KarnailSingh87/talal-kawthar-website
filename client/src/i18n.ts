@@ -11,12 +11,15 @@ export const SERVICE_ENUM_VALUES = [
 export const translations = {
   en: {
     nav: {
+      about: 'About',
       services: 'Services',
       projects: 'Projects',
       machinery: 'Machinery',
       contact: 'Contact',
       contactUs: 'Contact Us',
       langLabel: 'Oman (EN)',
+      searchPlaceholder: 'Search services, projects, machinery...',
+      noResults: 'No matching results found.',
     },
     heroSlides: [
       {
@@ -49,6 +52,17 @@ export const translations = {
       { value: 'PDO', label: 'Specified Fleet & Machinery' },
       { value: 'Oman', label: 'Oil, Gas & Infrastructure Reach' },
     ],
+    aboutSection: {
+      eyebrow: 'Who We Are',
+      heading: 'About Talal Kawthar Trading & Business',
+      lead: 'A dynamic, performance-driven contracting partner serving Oman’s oil & gas, industrial, and infrastructure sectors.',
+      body: 'Led by CEO Mr. Mohammad from our headquarters at Excellence Offices Ghala, Muscat, we specialize in Civil, Mechanical, Pipeline, and Building Construction alongside PDO-specified Logistics & Heavy Machinery support. Every project is delivered with strict adherence to safety, quality, and schedule.',
+      highlights: [
+        'PDO-compliant field execution & safety standards',
+        'Experienced civil, mechanical & pipeline welding crews',
+        'Dedicated fleet of heavy machinery & transport vehicles',
+      ],
+    },
     servicesSection: {
       eyebrow: 'What We Do',
       heading: 'Comprehensive Contracting Solutions',
@@ -170,12 +184,15 @@ export const translations = {
   },
   ar: {
     nav: {
+      about: 'من نحن',
       services: 'الخدمات',
       projects: 'المشاريع',
       machinery: 'المعدات والآليات',
       contact: 'تواصل معنا',
       contactUs: 'اتصل بنا',
       langLabel: 'عُمان (AR)',
+      searchPlaceholder: 'ابحث عن الخدمات أو المشاريع أو المعدات...',
+      noResults: 'لا توجد نتائج مطابقة.',
     },
     heroSlides: [
       {
@@ -208,6 +225,17 @@ export const translations = {
       { value: 'PDO', label: 'أسطول ومعدات مطابقة للمواصفات' },
       { value: 'عُمان', label: 'انتشار في قطاع النفط والغاز والبنية التحتية' },
     ],
+    aboutSection: {
+      eyebrow: 'من نحن',
+      heading: 'عن شركة طلال كوثر للتجارة والأعمال',
+      lead: 'شريك مقاولات ديناميكي موثوق يخدم قطاعات النفط والغاز والصناعة والبنية التحتية في سلطنة عُمان.',
+      body: 'بقيادة المدير التنفيذي الأستاذ محمد من مقرنا الرئيسي في مكاتب إكسلنس غلا بمسقط، نتخصص في الأعمال المدنية والميكانيكية وخطوط الأنابيب وتشييد المباني، إلى جانب خدمات اللوجستيات وتأجير المعدات الثقيلة المعتمدة من PDO، مع الالتزام التام بمعايير السلامة والجودة والجدول الزمني.',
+      highlights: [
+        'تنفيذ ميداني متوافق مع معايير السلامة لشركة PDO',
+        'فرق عمل متخصصة في اللحام والميكانيكا والأعمال المدنية',
+        'أسطول متكامل من المعدات الثقيلة ومركبات النقل',
+      ],
+    },
     servicesSection: {
       eyebrow: 'ماذا نقدم',
       heading: 'حلول مقاولات شاملة',

@@ -107,6 +107,40 @@ export default function App() {
         </div>
       </section>
 
+      {/* About Section */}
+      <section id="about" className="border-b border-slate-200 bg-white py-16 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
+              {t.aboutSection.eyebrow}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {t.aboutSection.heading}
+            </h2>
+            <p className="mt-4 text-base font-semibold text-slate-800">{t.aboutSection.lead}</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {t.aboutSection.body}
+            </p>
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-slate-700">
+              {t.aboutSection.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="overflow-hidden rounded-lg border border-slate-200 shadow-lg">
+            <img
+              src="/images/wa-5.webp"
+              alt={t.aboutSection.heading}
+              loading="lazy"
+              className="h-72 w-full object-cover sm:h-96"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
       <section id="services" className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

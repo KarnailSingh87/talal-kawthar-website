@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { translations, type Lang } from '../i18n';
 
 interface NavbarProps {
@@ -8,15 +8,29 @@ interface NavbarProps {
 
 export function Navbar({ lang, onChangeLang }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
-  const t = translations[lang].nav;
+  const t = translations[lang];
 
   const navLinks = [
-    { label: t.services, href: '#services' },
-    { label: t.projects, href: '#projects' },
-    { label: t.machinery, href: '#machinery' },
-    { label: t.contact, href: '#contact' },
+    { label: t.nav.about, href: '#about' },
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.machinery, href: '#machinery' },
+    { label: t.nav.contact, href: '#contact' },
   ];
+
+  const searchItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const pool = [
+      ...t.servicesSection.cards.map((c) => ({ label: c.title, href: '#services' })),
+      ...t.projectsSection.items.map((p) => ({ label: `${p.title} — ${p.client}`, href: '#projects' })),
+      ...t.machinerySection.items.map((m) => ({ label: m, href: '#machinery' })),
+    ];
+    return pool.filter((item) => item.label.toLowerCase().includes(q)).slice(0, 6);
+  }, [query, t]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -28,7 +42,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || searchOpen
           ? 'border-b border-slate-200 bg-white/95 text-slate-900 shadow-sm backdrop-blur-md'
           : 'bg-linear-to-b from-slate-950/70 to-transparent text-white'
       }`}
@@ -37,7 +51,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
         <div className="flex items-center gap-10">
           <a href="#" className="flex items-center">
             <img
-              src={scrolled ? '/TK_Const.svg' : '/TK_Const_light.svg'}
+              src={scrolled || searchOpen ? '/TK_Const.svg' : '/TK_Const_light.svg'}
               alt="Talal Kawthar Trading & Business"
               className="h-14 w-auto object-contain transition-all duration-300"
             />
@@ -49,7 +63,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 className={`relative py-1 text-[13px] font-semibold tracking-wide transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 ${
-                  scrolled
+                  scrolled || searchOpen
                     ? 'text-slate-700 hover:text-emerald-800 after:bg-emerald-800'
                     : 'text-white/95 hover:text-white after:bg-amber-400'
                 }`}
@@ -60,17 +74,14 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <label className="sr-only" htmlFor="lang-select">
-            Language
-          </label>
+        <div className="hidden items-center gap-4 md:flex">
           <div className="relative">
             <select
               id="lang-select"
               value={lang}
               onChange={(e) => onChangeLang(e.target.value as Lang)}
               className={`h-9 min-w-28 cursor-pointer appearance-none rounded border pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
-                scrolled
+                scrolled || searchOpen
                   ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
                   : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
               }`}
@@ -84,7 +95,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
             </select>
             <svg
               className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rtl:left-2.5 rtl:right-auto ${
-                scrolled ? 'text-slate-600' : 'text-white/80'
+                scrolled || searchOpen ? 'text-slate-600' : 'text-white/80'
               }`}
               viewBox="0 0 20 20"
               fill="currentColor"
@@ -101,29 +112,112 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           <a
             href="#contact"
             className={`inline-flex h-9 min-w-28 items-center justify-center rounded px-4 text-[13px] font-semibold transition ${
-              scrolled
+              scrolled || searchOpen
                 ? 'border border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900'
                 : 'border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
             }`}
           >
-            {t.contactUs}
+            {t.nav.contactUs}
           </a>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setQuery('');
+            }}
+            aria-label="Toggle search"
+            aria-expanded={searchOpen}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded transition ${
+              scrolled || searchOpen
+                ? 'text-slate-700 hover:bg-slate-100 hover:text-emerald-800'
+                : 'text-white/95 hover:bg-white/10'
+            }`}
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
+              />
+            </svg>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          className={`rounded border p-2 md:hidden ${
-            scrolled ? 'border-slate-300 text-slate-700' : 'border-white/30 text-white'
-          }`}
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-        >
-          <span className="block h-0.5 w-5 bg-current" />
-          <span className="mt-1.5 block h-0.5 w-5 bg-current" />
-          <span className="mt-1.5 block h-0.5 w-5 bg-current" />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setOpen(false);
+            }}
+            aria-label="Toggle search"
+            className={`rounded border p-2 ${
+              scrolled || searchOpen ? 'border-slate-300 text-slate-700' : 'border-white/30 text-white'
+            }`}
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen((prev) => !prev);
+              setSearchOpen(false);
+            }}
+            className={`rounded border p-2 ${
+              scrolled || searchOpen ? 'border-slate-300 text-slate-700' : 'border-white/30 text-white'
+            }`}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+          >
+            <span className="block h-0.5 w-5 bg-current" />
+            <span className="mt-1.5 block h-0.5 w-5 bg-current" />
+            <span className="mt-1.5 block h-0.5 w-5 bg-current" />
+          </button>
+        </div>
       </div>
+
+      {searchOpen && (
+        <div className="border-t border-slate-200 bg-white px-4 py-4 text-slate-900 shadow-lg sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl">
+            <input
+              type="search"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.nav.searchPlaceholder}
+              className="w-full rounded border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-800 focus:outline-none"
+            />
+            {query.trim() && (
+              <div className="mt-2 divide-y divide-slate-100 rounded border border-slate-200 bg-slate-50">
+                {searchItems.length > 0 ? (
+                  searchItems.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery('');
+                      }}
+                      className="block px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-emerald-50 hover:text-emerald-900"
+                    >
+                      {item.label}
+                    </a>
+                  ))
+                ) : (
+                  <p className="px-4 py-2.5 text-sm text-slate-500">{t.nav.noResults}</p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {open && (
         <nav className="border-t border-slate-200 bg-white px-4 py-4 text-slate-900 shadow-lg md:hidden">
