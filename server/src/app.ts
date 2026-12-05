@@ -6,6 +6,7 @@ import { inquiriesRouter } from './routes/inquiries.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   // Security headers (HSTS, CSP without unsafe-inline, X-Content-Type-Options, etc.)
   app.use(

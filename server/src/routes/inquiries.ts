@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import nodemailer from 'nodemailer';
 import { createInquirySchema } from '../schemas/inquirySchema.js';
 import { Inquiry } from '../models/Inquiry.js';
+import { connectDb } from '../db.js';
 
 export const inquiriesRouter = Router();
 
@@ -65,6 +66,7 @@ inquiriesRouter.post('/', inquiryLimiter, async (req: Request, res: Response) =>
   }
 
   try {
+    await connectDb();
     let inquiryId = 'local-inquiry';
     if (mongoose.connection.readyState === 1) {
       const inquiry = await Inquiry.create(parsed.data);
