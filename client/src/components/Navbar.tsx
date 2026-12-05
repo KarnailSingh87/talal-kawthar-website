@@ -69,7 +69,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
               id="lang-select"
               value={lang}
               onChange={(e) => onChangeLang(e.target.value as Lang)}
-              className={`cursor-pointer appearance-none rounded border py-1.5 pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
+              className={`h-9 min-w-[112px] cursor-pointer appearance-none rounded border pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
                 scrolled
                   ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
                   : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
@@ -100,9 +100,9 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
 
           <a
             href="#contact"
-            className={`rounded px-4 py-2 text-[13px] font-semibold transition ${
+            className={`inline-flex h-9 min-w-[112px] items-center justify-center rounded px-4 text-[13px] font-semibold transition ${
               scrolled
-                ? 'bg-emerald-800 text-white hover:bg-emerald-900'
+                ? 'border border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900'
                 : 'border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
             }`}
           >
