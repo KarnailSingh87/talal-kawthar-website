@@ -106,7 +106,7 @@ export const translations = {
       heading: 'Proven Execution Across Oman',
       items: [
         {
-          title: 'Hook-Up, Box-Up & Civil/Mechanical Works',
+          title: 'Hook-Up, Box-Up & Installation (Civil & Mechanical Work)',
           client: 'Al Barka Company — Bahja & Rima Site',
           img: '/images/project-p6.webp',
         },
@@ -121,19 +121,34 @@ export const translations = {
           img: '/images/project-p8.webp',
         },
         {
-          title: 'Air Pigging Operations',
+          title: 'Air Pigging',
           client: 'AHPS Company — Lekhwair Site',
           img: '/images/project-p9.webp',
         },
         {
-          title: 'HDPE Fusion & Pulling Installation',
+          title: 'H.D.P.E Fusion & Pulling Installation',
           client: 'AHPS Company — Lekhwair Site',
           img: '/images/project-p10.webp',
         },
         {
-          title: 'Water Pipeline Networks & FOC Trenching',
+          title: 'Civil Work & Site Foundations',
+          client: 'Oilfield & Industrial Sites, Oman',
+          img: '/images/project-p11.webp',
+        },
+        {
+          title: 'Building Construction',
+          client: 'PCC, RCC, Steel & MEP Works, Oman',
+          img: '/images/project-p17.webp',
+        },
+        {
+          title: 'Water Pipeline Networks',
           client: 'Industrial & Infrastructure Sites, Oman',
           img: '/images/project-p20.webp',
+        },
+        {
+          title: 'FOC Trenching Work',
+          client: 'Fiber Optic Cable & Earthwork, Oman',
+          img: '/images/project-p23.webp',
         },
       ],
     },
@@ -284,7 +299,7 @@ export const translations = {
       heading: 'تنفيذ ميداني موثوق في عُمان',
       items: [
         {
-          title: 'أعمال الربط والتجهيز المدنية والميكانيكية',
+          title: 'أعمال الربط والتجهيز والتركيب (مدنية وميكانيكية)',
           client: 'شركة البركة — موقع بهجة وريما',
           img: '/images/project-p6.webp',
         },
@@ -299,19 +314,34 @@ export const translations = {
           img: '/images/project-p8.webp',
         },
         {
-          title: 'عمليات تنظيف الأنابيب بالهواء',
+          title: 'تنظيف الأنابيب بالهواء (Air Pigging)',
           client: 'شركة AHPS — موقع الخوير',
           img: '/images/project-p9.webp',
         },
         {
-          title: 'لحام وسحب أنابيب HDPE',
+          title: 'لحام وسحب وتركيب أنابيب HDPE',
           client: 'شركة AHPS — موقع الخوير',
           img: '/images/project-p10.webp',
         },
         {
-          title: 'شبكات أنابيب المياه وخنادق الألياف البصرية',
+          title: 'الأعمال المدنية وأسس المواقع',
+          client: 'مواقع النفط والغاز والصناعة، عُمان',
+          img: '/images/project-p11.webp',
+        },
+        {
+          title: 'تشييد المباني',
+          client: 'أعمال الخرسانة والحديد والكهروميكانيك، عُمان',
+          img: '/images/project-p17.webp',
+        },
+        {
+          title: 'شبكات أنابيب المياه',
           client: 'مواقع صناعية وبنية تحتية، عُمان',
           img: '/images/project-p20.webp',
+        },
+        {
+          title: 'أعمال حفر خنادق الألياف البصرية (FOC)',
+          client: 'مشاريع البنية التحتية والاتصالات، عُمان',
+          img: '/images/project-p23.webp',
         },
       ],
     },
