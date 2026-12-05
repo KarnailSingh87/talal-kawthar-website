@@ -32,7 +32,7 @@ export function Navbar() {
             <img
               src={scrolled ? '/TK_Const.svg' : '/TK_Const_light.svg'}
               alt="Talal Kawthar Trading & Business"
-              className="h-11 w-auto object-contain transition-all duration-300"
+              className="h-14 w-auto object-contain transition-all duration-300"
             />
           </a>
 
