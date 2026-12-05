@@ -30,11 +30,9 @@ export function Navbar() {
         <div className="flex items-center gap-10">
           <a href="#" className="flex items-center">
             <img
-              src="/TK_Const.svg"
+              src={scrolled ? '/TK_Const.svg' : '/TK_Const_light.svg'}
               alt="Talal Kawthar Trading & Business"
-              className={`h-11 w-auto object-contain transition-all duration-300 ${
-                scrolled ? '' : 'brightness-0 invert'
-              }`}
+              className="h-11 w-auto object-contain transition-all duration-300"
             />
           </a>
 
