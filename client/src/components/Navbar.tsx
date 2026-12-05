@@ -64,23 +64,39 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           <label className="sr-only" htmlFor="lang-select">
             Language
           </label>
-          <select
-            id="lang-select"
-            value={lang}
-            onChange={(e) => onChangeLang(e.target.value as Lang)}
-            className={`cursor-pointer rounded border px-2.5 py-1.5 text-[13px] font-semibold transition focus:outline-none ${
-              scrolled
-                ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
-                : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
-            }`}
-          >
-            <option value="en" className="text-slate-900">
-              Oman (EN)
-            </option>
-            <option value="ar" className="text-slate-900">
-              عُمان (AR)
-            </option>
-          </select>
+          <div className="relative">
+            <select
+              id="lang-select"
+              value={lang}
+              onChange={(e) => onChangeLang(e.target.value as Lang)}
+              className={`cursor-pointer appearance-none rounded border py-1.5 pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
+                scrolled
+                  ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
+                  : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
+              }`}
+            >
+              <option value="en" className="text-slate-900">
+                English
+              </option>
+              <option value="ar" className="text-slate-900">
+                العربية
+              </option>
+            </select>
+            <svg
+              className={`pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rtl:left-2.5 rtl:right-auto ${
+                scrolled ? 'text-slate-600' : 'text-white/80'
+              }`}
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </div>
 
           <a
             href="#contact"
@@ -133,7 +149,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
                   lang === 'en' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-700'
                 }`}
               >
-                Oman (EN)
+                English
               </button>
               <button
                 type="button"
@@ -145,7 +161,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
                   lang === 'ar' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-700'
                 }`}
               >
-                عُمان (AR)
+                العربية
               </button>
             </div>
           </div>
