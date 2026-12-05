@@ -1,19 +1,24 @@
 {
-  "version": 2,
-  "builds": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "src/index.ts"
+    }
+  },
+  "rewrites": [
     {
-      "src": "client/package.json",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "dist" }
+      "source": "/api/(.*)",
+      "destination": { "service": "server" }
     },
     {
-      "src": "server/src/index.ts",
-      "use": "@vercel/node"
+      "source": "/(.*)",
+      "destination": { "service": "client" }
     }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "server/src/index.ts" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "client/dist/index.html" }
   ]
 }
