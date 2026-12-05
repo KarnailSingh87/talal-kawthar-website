@@ -26,7 +26,7 @@ async function sendInquiryEmail(data: {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const to = process.env.NOTIFY_EMAIL || 'tamanna.soyal1@gmail.com';
+  const to = process.env.NOTIFY_EMAIL || 'karnailsingh1083@gmail.com';
 
   if (!host || !user || !pass) {
     console.warn('[Mail] SMTP credentials not configured; skipping email send.');

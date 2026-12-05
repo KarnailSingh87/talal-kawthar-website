@@ -298,10 +298,10 @@ export default function App() {
                     {t.contactSection.emailLabel}
                   </p>
                   <a
-                    href="mailto:tamanna.soyal1@gmail.com"
+                    href="mailto:karnailsingh1083@gmail.com"
                     className="mt-1 inline-block text-sm font-semibold text-white transition hover:text-amber-400"
                   >
-                    tamanna.soyal1@gmail.com
+                    karnailsingh1083@gmail.com
                   </a>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
@@ -399,7 +399,7 @@ export default function App() {
               <li dir="ltr" className="inline-block">
                 +968 9506 6063
               </li>
-              <li>tamanna.soyal1@gmail.com</li>
+              <li>karnailsingh1083@gmail.com</li>
             </ul>
           </div>
         </div>
