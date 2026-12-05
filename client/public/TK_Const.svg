@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generator: Adobe Illustrator 26.5.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 390.6 320.3" style="enable-background:new 0 0 390.6 320.3;" xml:space="preserve">
 <style type="text/css">
@@ -40,8 +39,11 @@
 			<path id="PCL_yellow_oval_2_" class="st1" d="M16.7,125.7C16.7,58.6,96.9,4,195.3,4c98.5,0,178.6,54.7,178.6,121.8
 				s-80.2,121.7-178.6,121.7C96.8,247.5,16.7,192.9,16.7,125.7"/>
 			<path id="TK_green_oval_1_" class="st0" d="M195.3,19.4C105.6,19.4,32.9,67,32.9,125.7c0,58.8,72.7,106.4,162.3,106.5
-				c89.7,0,162.4-47.6,162.4-106.4C357.7,67.1,285,19.4,195.3,19.4z M111,76h96v24h-35v65h-27v-65h-34V76z
- M215,76h27v34l34-34h34l-45,43l47,46h-36l-34-35v35h-27V76z"/>
+				c89.7,0,162.4-47.6,162.4-106.4C357.7,67.1,285,19.4,195.3,19.4z"/>
+			<g class="st1" transform="translate(-16.2, 5.2)">
+				<path d="M111,76h96v24h-35v65h-27v-65h-34V76z" />
+				<path d="M215,76h27v34l34-34h34l-45,43l47,46h-36l-34-35v35h-27V76z" />
+			</g>
 		</g>
 	</g>
 </g>
