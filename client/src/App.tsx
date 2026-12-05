@@ -81,7 +81,7 @@ export default function App() {
         <div className="absolute inset-0 bg-linear-to-r from-slate-950/80 via-slate-950/35 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-transparent to-slate-950/40" />
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-end px-4 pb-10 pt-24 sm:items-center sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-2xl">
             <div className="flex items-center gap-4">
               <span className="inline-block h-0.5 w-8 bg-amber-400" />
