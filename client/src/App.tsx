@@ -73,6 +73,7 @@ export default function App() {
             key={slide.img}
             src={slide.img}
             alt={slide.tab}
+            loading={idx === 0 ? 'eager' : 'lazy'}
             fetchPriority={idx === 0 ? 'high' : 'low'}
             decoding="async"
             className={`animate-kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
