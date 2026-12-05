@@ -213,14 +213,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* Fleet & Heavy Machinery */}
-      <section id="machinery" className="border-t border-slate-800 bg-slate-900 py-16 text-white sm:py-24">
+      {/* Fleet & Heavy Machinery (White background) */}
+      <section id="machinery" className="border-t border-slate-200 bg-white py-16 text-slate-900 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
               {t.machinerySection.eyebrow}
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               {t.machinerySection.heading}
             </h2>
           </div>
@@ -230,7 +230,7 @@ export default function App() {
               <a
                 key={item}
                 href="#contact"
-                className="group overflow-hidden rounded-lg border border-slate-700/80 bg-slate-800/60 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-slate-800"
+                className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-800/40 hover:shadow-md"
               >
                 <div className="overflow-hidden">
                   <img
@@ -241,10 +241,10 @@ export default function App() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
                     {String(idx + 1).padStart(2, '0')} &bull; {t.machinerySection.categories[idx]}
                   </p>
-                  <h3 className="mt-1 text-base font-bold text-white transition group-hover:text-amber-300">
+                  <h3 className="mt-1 text-base font-bold text-slate-900 transition group-hover:text-emerald-800">
                     {item}
                   </h3>
                 </div>
@@ -254,39 +254,61 @@ export default function App() {
         </div>
       </section>
 
-      {/* Contact */}
+      {/* Contact (Dark) */}
       <section id="contact" className="bg-slate-950 py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              {t.contactSection.eyebrow}
-            </p>
-            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-              {t.contactSection.heading}
-            </h2>
-            <p className="mt-4 text-sm text-slate-300 sm:text-base">
-              {t.contactSection.subtitle}
-            </p>
-            <dl className="mt-8 space-y-4 text-sm text-slate-300">
-              <div>
-                <dt className="font-semibold text-white">{t.contactSection.ceoLabel}</dt>
-                <dd>{t.contactSection.ceoValue}</dd>
+          <div className="flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                {t.contactSection.eyebrow}
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {t.contactSection.heading}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {t.contactSection.subtitle}
+              </p>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {t.contactSection.ceoLabel}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white">
+                    {t.contactSection.ceoValue}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {t.contactSection.phoneLabel}
+                  </p>
+                  <a
+                    href="tel:+96895066063"
+                    dir="ltr"
+                    className="mt-1 inline-block text-sm font-semibold text-white transition hover:text-amber-400"
+                  >
+                    +968 9506 6063
+                  </a>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {t.contactSection.emailLabel}
+                  </p>
+                  <a
+                    href="mailto:sohartech4@gmail.com"
+                    className="mt-1 inline-block text-sm font-semibold text-white transition hover:text-amber-400"
+                  >
+                    sohartech4@gmail.com
+                  </a>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {t.contactSection.addressLabel}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-200">{t.contactSection.addressValue}</p>
+                </div>
               </div>
-              <div>
-                <dt className="font-semibold text-white">{t.contactSection.addressLabel}</dt>
-                <dd>{t.contactSection.addressValue}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-white">{t.contactSection.phoneLabel}</dt>
-                <dd dir="ltr" className="inline-block">
-                  +968 9506 6063
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-white">{t.contactSection.emailLabel}</dt>
-                <dd>sohartech4@gmail.com</dd>
-              </div>
-            </dl>
+            </div>
           </div>
           <ContactForm lang={lang} />
         </div>
@@ -294,8 +316,94 @@ export default function App() {
         </>
       )}
 
-      <footer className="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} {t.footer}
+      {/* Enhanced Footer (Dark) */}
+      <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div>
+            <img
+              src="/TK_Const_light.svg"
+              alt="Talal Kawthar Trading & Business"
+              className="h-12 w-auto object-contain"
+            />
+            <p className="mt-4 text-xs leading-relaxed text-slate-400">
+              {t.aboutSection.lead}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              {t.nav.services}
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs text-slate-400">
+              {t.servicesSection.cards.map((c) => (
+                <li key={c.title}>
+                  <a
+                    href="/#services"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/', '#services');
+                    }}
+                    className="transition hover:text-white"
+                  >
+                    {c.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              {t.nav.projects}
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs text-slate-400">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/about')}
+                  className="transition hover:text-white"
+                >
+                  {t.nav.about}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/', '#projects')}
+                  className="transition hover:text-white"
+                >
+                  {t.nav.projects}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/', '#machinery')}
+                  className="transition hover:text-white"
+                >
+                  {t.nav.machinery}
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              {t.nav.contact}
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs text-slate-400">
+              <li>{t.contactSection.addressValue}</li>
+              <li dir="ltr" className="inline-block">
+                +968 9506 6063
+              </li>
+              <li>sohartech4@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+          &copy; {new Date().getFullYear()} {t.footer}
+        </div>
       </footer>
     </div>
   );
