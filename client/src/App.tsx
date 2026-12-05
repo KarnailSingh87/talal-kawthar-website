@@ -206,22 +206,62 @@ export default function App() {
       </section>
 
       {/* Fleet & Heavy Machinery */}
-      <section id="machinery" className="border-t border-slate-200 bg-slate-900 py-16 text-white sm:py-20">
+      <section id="machinery" className="border-t border-slate-800 bg-slate-900 py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            {t.machinerySection.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-            {t.machinerySection.heading}
-          </h2>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {t.machinerySection.items.map((item) => (
-              <div
-                key={item}
-                className="rounded border border-slate-700 bg-slate-800/60 px-4 py-5 text-center text-sm font-semibold text-slate-100"
-              >
-                {item}
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                {t.machinerySection.eyebrow}
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {t.machinerySection.heading}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {t.machinerySection.subtitle}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  {t.machinerySection.badge}
+                </span>
+                <a
+                  href="#contact"
+                  className="text-xs font-bold uppercase tracking-wider text-amber-400 transition hover:text-amber-300"
+                >
+                  {t.machinerySection.cta} {lang === 'ar' ? '←' : '→'}
+                </a>
               </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-slate-700/80 shadow-2xl lg:col-span-6">
+              <img
+                src="/images/wa-7.webp"
+                alt={t.machinerySection.heading}
+                loading="lazy"
+                className="h-64 w-full object-cover sm:h-80"
+              />
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {t.machinerySection.items.map((item, idx) => (
+              <a
+                key={item}
+                href="#contact"
+                className="group flex flex-col justify-between rounded-lg border border-slate-700/80 bg-slate-800/50 p-5 transition hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-slate-800"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-amber-400">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[11px] font-medium text-slate-400 transition group-hover:text-emerald-300">
+                    {t.machinerySection.categories[idx]}
+                  </span>
+                </div>
+                <div className="mt-4 text-base font-bold text-white transition group-hover:text-amber-300">
+                  {item}
+                </div>
+              </a>
             ))}
           </div>
         </div>

@@ -155,6 +155,10 @@ export const translations = {
     machinerySection: {
       eyebrow: 'Logistics & Equipment',
       heading: 'PDO-Specified Vehicles & Heavy Machinery Rental',
+      subtitle:
+        'Well-maintained, oilfield-certified fleet ready for rapid mobilization across Oman’s upstream and infrastructure sites.',
+      badge: 'PDO-Compliant Fleet',
+      cta: 'Request Fleet Quote',
       items: [
         'Tipper',
         'Tankers',
@@ -164,6 +168,16 @@ export const translations = {
         'Shovel & Grader',
         'Excavator',
         'Boom Loader & HIAB',
+      ],
+      categories: [
+        'Haulage & Transport',
+        'Liquid & Water Transport',
+        'Heavy Equipment Transport',
+        'Site Support Vehicles',
+        'Trenching & Earthmoving',
+        'Grading & Site Prep',
+        'Deep Excavation',
+        'Heavy Lifting & Rigging',
       ],
     },
     contactSection: {
@@ -348,6 +362,10 @@ export const translations = {
     machinerySection: {
       eyebrow: 'اللوجستيات والمعدات',
       heading: 'تأجير المركبات والمعدات الثقيلة المعتمدة من PDO',
+      subtitle:
+        'أسطول حديث ومعتمد للعمل في حقول النفط والغاز ومواقع البنية التحتية في جميع أنحاء سلطنة عُمان.',
+      badge: 'أسطول معتمد من PDO',
+      cta: 'اطلب تسعيرة الأسطول',
       items: [
         'شاحنات قلاب (Tipper)',
         'صهاريج (Tankers)',
@@ -357,6 +375,16 @@ export const translations = {
         'شيول وجريدر',
         'حفارة (Excavator)',
         'رافعة بوم و HIAB',
+      ],
+      categories: [
+        'النقل والردم',
+        'نقل المياه والسوائل',
+        'نقل المعدات الثقيلة',
+        'مركبات الدعم الميداني',
+        'الحفر والخنادق',
+        'التسوية وتمهيد الطرق',
+        'الحفر العميق',
+        'الرفع والمناولة الثقيلة',
       ],
     },
     contactSection: {
