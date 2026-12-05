@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
+import mongoose from 'mongoose';
 import { createApp } from '../src/app.js';
 import { Inquiry } from '../src/models/Inquiry.js';
 
@@ -11,6 +12,7 @@ describe('POST /api/inquiries', () => {
   });
 
   it('creates an inquiry with valid input (201)', async () => {
+    vi.spyOn(mongoose.connection, 'readyState', 'get').mockReturnValue(1);
     vi.spyOn(Inquiry, 'create').mockResolvedValueOnce({ _id: 'mock-id-123' } as never);
 
     const res = await request(app).post('/api/inquiries').send({
