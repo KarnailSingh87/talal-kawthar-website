@@ -4,21 +4,23 @@ import { translations, type Lang } from '../i18n';
 interface NavbarProps {
   lang: Lang;
   onChangeLang: (lang: Lang) => void;
+  currentPath: '/' | '/about';
+  onNavigate: (path: '/' | '/about', hash?: string) => void;
 }
 
-export function Navbar({ lang, onChangeLang }: NavbarProps) {
+export function Navbar({ lang, onChangeLang, currentPath, onNavigate }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const t = translations[lang];
 
-  const navLinks = [
-    { label: t.nav.about, href: '#about' },
-    { label: t.nav.services, href: '#services' },
-    { label: t.nav.projects, href: '#projects' },
-    { label: t.nav.machinery, href: '#machinery' },
-    { label: t.nav.contact, href: '#contact' },
+  const navLinks: Array<{ label: string; path: '/' | '/about'; hash?: string }> = [
+    { label: t.nav.about, path: '/about' },
+    { label: t.nav.services, path: '/', hash: '#services' },
+    { label: t.nav.projects, path: '/', hash: '#projects' },
+    { label: t.nav.machinery, path: '/', hash: '#machinery' },
+    { label: t.nav.contact, path: '/', hash: '#contact' },
   ];
 
   const searchItems = useMemo(() => {
@@ -49,7 +51,14 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-10">
-          <a href="#" className="flex items-center">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
+            className="flex items-center"
+          >
             <img
               src={scrolled || searchOpen ? '/TK_Const.svg' : '/TK_Const_light.svg'}
               alt="Talal Kawthar Trading & Business"
@@ -60,9 +69,17 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           <nav className="hidden gap-7 md:flex">
             {navLinks.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
-                className={`relative py-1 text-[13px] font-semibold tracking-wide transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                key={link.label}
+                href={link.hash ? `/${link.hash}` : link.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(link.path, link.hash);
+                }}
+                className={`relative py-1 text-[13px] font-semibold tracking-wide transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                  link.path === '/about' && currentPath === '/about'
+                    ? 'after:scale-x-100'
+                    : 'after:scale-x-0'
+                } ${
                   scrolled || searchOpen
                     ? 'text-slate-700 hover:text-emerald-800 after:bg-emerald-800'
                     : 'text-white/95 hover:text-white after:bg-amber-400'
@@ -110,7 +127,11 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           </div>
 
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/', '#contact');
+            }}
             className={`inline-flex h-9 min-w-28 items-center justify-center rounded px-4 text-[13px] font-semibold transition ${
               scrolled || searchOpen
                 ? 'border border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900'
@@ -200,10 +221,12 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
                   searchItems.map((item) => (
                     <a
                       key={item.label}
-                      href={item.href}
-                      onClick={() => {
+                      href={`/${item.href}`}
+                      onClick={(e) => {
+                        e.preventDefault();
                         setSearchOpen(false);
                         setQuery('');
+                        onNavigate('/', item.href);
                       }}
                       className="block px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-emerald-50 hover:text-emerald-900"
                     >
@@ -224,9 +247,13 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
+                key={link.label}
+                href={link.hash ? `/${link.hash}` : link.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  onNavigate(link.path, link.hash);
+                }}
                 className="rounded px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100"
               >
                 {link.label}

@@ -1,14 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ContactForm } from './components/ContactForm';
+import { AboutPage } from './components/AboutPage';
 import { translations, type Lang } from './i18n';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
+  const [path, setPath] = useState<'/' | '/about'>(() =>
+    window.location.pathname === '/about' ? '/about' : '/'
+  );
   const [heroIdx, setHeroIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
 
   const t = translations[lang];
+
+  const navigate = useCallback((targetPath: '/' | '/about', hash?: string) => {
+    window.history.pushState({}, '', hash ? `${targetPath}${hash}` : targetPath);
+    setPath(targetPath);
+    if (hash) {
+      setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      setPath(window.location.pathname === '/about' ? '/about' : '/');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -27,7 +51,12 @@ export default function App() {
 
   return (
     <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-white text-slate-900">
-      <Navbar lang={lang} onChangeLang={setLang} />
+      <Navbar lang={lang} onChangeLang={setLang} currentPath={path} onNavigate={navigate} />
+
+      {path === '/about' ? (
+        <AboutPage lang={lang} onNavigate={navigate} />
+      ) : (
+        <>
 
       {/* Full-bleed Editorial Hero matching pcl.com/ca/en */}
       <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-slate-950 pt-24 text-white">
@@ -104,40 +133,6 @@ export default function App() {
               <div className="mt-1 text-sm font-medium text-slate-600">{s.label}</div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="border-b border-slate-200 bg-white py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
-              {t.aboutSection.eyebrow}
-            </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              {t.aboutSection.heading}
-            </h2>
-            <p className="mt-4 text-base font-semibold text-slate-800">{t.aboutSection.lead}</p>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              {t.aboutSection.body}
-            </p>
-            <ul className="mt-6 space-y-2.5 text-sm font-medium text-slate-700">
-              {t.aboutSection.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="overflow-hidden rounded-lg border border-slate-200 shadow-lg">
-            <img
-              src="/images/wa-5.webp"
-              alt={t.aboutSection.heading}
-              loading="lazy"
-              className="h-72 w-full object-cover sm:h-96"
-            />
-          </div>
         </div>
       </section>
 
@@ -269,6 +264,8 @@ export default function App() {
           <ContactForm lang={lang} />
         </div>
       </section>
+        </>
+      )}
 
       <footer className="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500">
         &copy; {new Date().getFullYear()} {t.footer}
