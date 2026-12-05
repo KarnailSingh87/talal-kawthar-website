@@ -30,7 +30,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'border-b border-slate-200 bg-white/95 text-slate-900 shadow-sm backdrop-blur-md'
-          : 'bg-gradient-to-b from-slate-950/70 to-transparent text-white'
+          : 'bg-linear-to-b from-slate-950/70 to-transparent text-white'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -69,7 +69,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
               id="lang-select"
               value={lang}
               onChange={(e) => onChangeLang(e.target.value as Lang)}
-              className={`h-9 min-w-[112px] cursor-pointer appearance-none rounded border pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
+              className={`h-9 min-w-28 cursor-pointer appearance-none rounded border pl-3 pr-8 text-[13px] font-semibold transition focus:outline-none rtl:pl-8 rtl:pr-3 ${
                 scrolled
                   ? 'border-slate-300 bg-white text-slate-700 hover:border-emerald-800'
                   : 'border-white/30 bg-slate-950/50 text-white hover:border-white/60'
@@ -100,7 +100,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
 
           <a
             href="#contact"
-            className={`inline-flex h-9 min-w-[112px] items-center justify-center rounded px-4 text-[13px] font-semibold transition ${
+            className={`inline-flex h-9 min-w-28 items-center justify-center rounded px-4 text-[13px] font-semibold transition ${
               scrolled
                 ? 'border border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900'
                 : 'border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'

@@ -41,8 +41,8 @@ export default function App() {
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/35 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950/80 via-slate-950/35 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-transparent to-slate-950/40" />
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
