@@ -104,13 +104,13 @@ export default function App() {
 
         {/* Bottom-left slide tabs + bottom-right circular Pause/Play (PCL style) */}
         <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-6 sm:gap-10">
+          <div className="flex flex-nowrap items-center gap-4 overflow-x-auto whitespace-nowrap sm:gap-10">
             {t.heroSlides.map((slide, idx) => (
               <button
                 key={slide.tab}
                 type="button"
                 onClick={() => setHeroIdx(idx)}
-                className={`border-b-2 pb-2 text-xs font-semibold transition sm:text-sm ${
+                className={`shrink-0 border-b-2 pb-2 text-[11px] font-semibold transition sm:text-sm ${
                   idx === heroIdx
                     ? 'border-white text-white'
                     : 'border-transparent text-white/70 hover:text-white'
@@ -125,7 +125,7 @@ export default function App() {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause hero slideshow' : 'Play hero slideshow'}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/60 bg-slate-950/40 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/60 bg-slate-950/40 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:flex"
           >
             {playing ? 'II' : '▶'}
           </button>
